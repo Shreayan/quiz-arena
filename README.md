@@ -104,18 +104,35 @@ Open **http://localhost:8000** in two or more browser tabs (or share the URL on 
 - Race to answer 10 questions!
 - Visit **LEADERS** and **STATS** tabs to see aggregations populate.
 
+### 6. Play with Friends Online (Cloudflare Tunnel)
+
+If you want to play with friends who are not on your local network, the easiest and most secure way is to use a free Cloudflare Tunnel.
+
+1. **Install Cloudflared**:
+   - **Windows**: Run `winget install --id Cloudflare.cloudflared` in your terminal, or download it from [Cloudflare's website](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
+   - **macOS**: Run `brew install cloudflared`
+
+2. **Start the Tunnel**:
+   With your FastAPI server already running on port 8000, open a new terminal window and run:
+   ```bash
+   cloudflared tunnel --url http://localhost:8000
+   ```
+
+3. **Share the Link**:
+   Cloudflared will generate a random public URL (e.g., `https://random-words.trycloudflare.com`). Send this link to your friends, and they can join your quiz arena instantly from anywhere!
+
 ---
 
-## 🧠 What to highlight to the professor
+## 🧠 Key highlights
 
-1. **Aggregation pipelines** — `database.py` has 3 non-trivial pipelines:
+1. **Aggregation pipelines** -> `database.py` has 3 non-trivial pipelines:
    - `$sample` for random questions
    - `$project + $cond + $divide` for accuracy calc on the leaderboard
    - `$unwind + $group + $avg` for topic analytics
-2. **Real-time architecture** — WebSocket broadcast, room-based pub-sub
-3. **Async I/O end-to-end** — FastAPI + Motor, no blocking calls
-4. **Indexes** — created at startup, including a text index for future search
-5. **Upsert pattern** — player history grows incrementally with `$inc` and `$push`
+2. **Real-time architecture** -> WebSocket broadcast, room-based pub-sub
+3. **Async I/O end-to-end** -> FastAPI + Motor, no blocking calls
+4. **Indexes** -> created at startup, including a text index for future search
+5. **Upsert pattern** -> player history grows incrementally with `$inc` and `$push`
 
 ---
 
@@ -136,13 +153,10 @@ quiz-game/
 
 ---
 
-## 🎯 Demo flow (for the prof)
+## 🎯 Demo flow
 
-1. Open the app → show retro UI
-2. Open 3 tabs, all join a room → show real-time lobby updates
-3. Play a 10-question round → show synchronized timer, live scoreboard
-4. Show **LEADERS** tab → explain aggregation pipeline
-5. Show **STATS** tab → show Chart.js graph backed by `$group`
-6. Open MongoDB Compass / `mongosh` and show the documents being created live
-
-Built in a few hours. Good luck! 🚀
+1. Open the app -> classic retro UI
+2. Open 3 tabs or share the cloudflare link with friends -> all join a room -> show real-time lobby updates
+3. Play a 10-question round -> show synchronized timer, live scoreboard
+4. See **LEADERS** tab -> view the aggregation pipeline
+5. See **STATS** tab -> view the Chart.js graph backed by `$group`
