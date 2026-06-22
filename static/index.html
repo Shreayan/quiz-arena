@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUIZ ARENA — multiplayer trivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-main">QUIZ•ARENA</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <nav>
+      <button class="nav-btn" data-screen="home">PLAY</button>
+      <button class="nav-btn" data-screen="leaderboard">LEADERS</button>
+      <button class="nav-btn" data-screen="analytics">STATS</button>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- HOME SCREEN -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <h1>REAL-TIME<br/><span class="accent-pink">MULTIPLAYER</span><br/>TRIVIA</h1>
+        <p class="tag">FastAPI · WebSockets · MongoDB</p>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h2>CREATE ROOM</h2>
+          <label>YOUR NAME</label>
+          <input id="create-name" maxlength="20" placeholder="player_01" />
+          <label>TOPIC</label>
+          <select id="create-topic"></select>
+          <button class="btn-primary" id="btn-create">→ START NEW GAME</button>
+        </div>
+        <div class="vs">VS</div>
+        <div class="card">
+          <h2>JOIN ROOM</h2>
+          <label>YOUR NAME</label>
+          <input id="join-name" maxlength="20" placeholder="player_02" />
+          <label>ROOM CODE</label>
+          <input id="join-code" maxlength="5" placeholder="A7K2X" style="text-transform: uppercase" />
+          <button class="btn-primary" id="btn-join">→ JOIN GAME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section class="screen" id="screen-lobby">
+      <div class="lobby-head">
+        <div>
+          <p class="muted">ROOM CODE</p>
+          <h2 class="room-code" id="lobby-code">-----</h2>
+        </div>
+        <div>
+          <p class="muted">TOPIC</p>
+          <h3 id="lobby-topic">-</h3>
+        </div>
+      </div>
+      <div class="player-list">
+        <p class="muted">PLAYERS IN LOBBY</p>
+        <ul id="lobby-players"></ul>
+      </div>
+      <button class="btn-primary" id="btn-start" style="display:none">→ START GAME</button>
+      <p id="lobby-wait" class="muted">waiting for host to start...</p>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="screen-game">
+      <div class="game-head">
+        <span id="q-counter">Q 1 / 10</span>
+        <div class="timer-bar"><div id="timer-fill"></div></div>
+      </div>
+      <h2 id="q-text" class="q-text">Loading question...</h2>
+      <div class="options" id="q-options"></div>
+      <div class="game-side">
+        <p class="muted">LIVE SCOREBOARD</p>
+        <ul id="game-scoreboard"></ul>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" id="screen-results">
+      <h2>GAME OVER</h2>
+      <div class="podium" id="podium"></div>
+      <ul class="full-results" id="full-results"></ul>
+      <button class="btn-primary" onclick="location.reload()">→ PLAY AGAIN</button>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section class="screen" id="screen-leaderboard">
+      <h2>GLOBAL LEADERBOARD</h2>
+      <p class="muted">MongoDB aggregation · top players by total score</p>
+      <table class="lb-table">
+        <thead><tr><th>RANK</th><th>PLAYER</th><th>GAMES</th><th>SCORE</th><th>ACCURACY</th></tr></thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="screen" id="screen-analytics">
+      <h2>TOPIC ANALYTICS</h2>
+      <p class="muted">Aggregation pipeline · avg score per topic</p>
+      <div class="chart-wrap">
+        <canvas id="analytics-chart"></canvas>
+      </div>
+      <table class="lb-table">
+        <thead><tr><th>TOPIC</th><th>GAMES</th><th>AVG SCORE</th><th>AVG ACCURACY</th></tr></thead>
+        <tbody id="analytics-body"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>QUIZ_ARENA / built with FastAPI · Motor · MongoDB</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
